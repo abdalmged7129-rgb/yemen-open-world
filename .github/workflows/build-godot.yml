@@ -25,11 +25,15 @@ jobs:
           mkdir -p ~/.android
           keytool -keyalg RSA -genkeypair -alias androiddebugkey -keypass android -keystore ~/.android/debug.keystore -storepass android -dname "CN=Android Debug,O=Android,C=US" -validity 9999
           
+          JAVA_PATH=$(dirname $(dirname $(readlink -f $(which java))))
+          echo "Detected Java Path: $JAVA_PATH"
+          
           mkdir -p ~/.config/godot
           cat <<EOF > ~/.config/godot/editor_settings-4.3.tres
           [gd_resource type="EditorSettings" format=3]
 
           [resource]
+          export/android/java_sdk_path = "$JAVA_PATH"
           export/android/android_sdk_path = "/usr/lib/android-sdk"
           export/android/debug_keystore = "$HOME/.android/debug.keystore"
           export/android/debug_keystore_user = "androiddebugkey"
